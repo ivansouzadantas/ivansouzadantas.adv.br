@@ -911,6 +911,11 @@
 .faq-home .conteudo-faq { max-width: 860px; margin: 0 auto; }
 .faq-home h3 { font-size: 1.15rem; color: var(--text-dark); margin: 1.8rem 0 0.5rem; }
 .faq-home p { color: var(--text-medium); line-height: 1.8; font-size: 1.05rem; }
+.formulario .intro-form { text-align: center; color: var(--text-medium); line-height: 1.7; margin-bottom: 1.5rem; }
+.formulario label { font-weight: 600; color: var(--text-dark); font-size: 0.95rem; margin-bottom: -0.5rem; }
+form select { width: 100%; padding: 1rem 1.2rem; border: 2px solid rgba(139,111,71,0.2); border-radius: 15px; background: var(--white); font-size: 1rem; outline: none; transition: var(--transition); color: var(--text-dark); font-family: inherit; }
+form select:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(139,111,71,0.1); }
+.formulario .privacidade { font-size: 0.85rem; color: var(--text-medium); text-align: center; line-height: 1.6; }
 </style>
 </head><body>
     <div class="shape shape1"></div>
@@ -926,7 +931,7 @@
                     <li><a href="pensao-alimenticia-em-cotia.html">Pensão Alimentícia</a></li>
                     <li><a href="divorcio-em-cotia.html">Divórcio</a></li>
                     <li><a href="advogado-criminal-em-cotia.html">Criminal</a></li>
-                    <li><a href="index.html#Faleconosco">Fale conosco</a></li>
+                    <li><a href="index.html#Faleconosco">Envie sua dúvida</a></li>
                 </ul>
             </nav>
             <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
@@ -940,7 +945,7 @@
         <a href="pensao-alimenticia-em-cotia.html" class="mobile-link">Pensão Alimentícia</a>
         <a href="divorcio-em-cotia.html" class="mobile-link">Divórcio</a>
         <a href="advogado-criminal-em-cotia.html" class="mobile-link">Criminal</a>
-        <a href="index.html#Faleconosco" class="mobile-link">Fale conosco</a>
+        <a href="index.html#Faleconosco" class="mobile-link">Envie sua dúvida</a>
     </div>
     <main>
         <section class="pagina-interna">
@@ -1015,6 +1020,7 @@
                 <p><i class="bi bi-whatsapp"></i> <a href="https://wa.me/5511968112100" target="_blank" rel="noopener">(11) 96811-2100</a></p>
                 <p><i class="bi bi-envelope-fill"></i> <a href="mailto:ivan_advogado@hotmail.com">ivan_advogado@hotmail.com</a></p>
                 <p><i class="bi bi-geo-alt-fill"></i> Av. Prof. Manoel José Pedroso, 1695, sala 04 — Cotia/SP, 06717-100</p>
+                <p><i class="bi bi-chat-dots-fill"></i> <a href="index.html#Faleconosco">Envie sua dúvida</a></p>
             </div>
             <p class="endereco-footer">Ivan Souza Dantas — Advogado, OAB/SP 303.195. Advocacia Trabalhista, Família, Cível e Criminal. Atendimento online em todo o Brasil.</p>
         </div>
@@ -1036,10 +1042,12 @@
         }, { threshold: 0.2, rootMargin: "0px 0px -50px 0px" });
         faders.forEach(f => appearOnScroll.observe(f));
         function enviarWhatsApp() {
-            var nome = document.getElementById("nome").value;
-            var mensagem = document.getElementById("mensagem").value;
-            var texto = "Olá, meu nome é " + encodeURIComponent(nome) + ".%0A%0AMensagem: " + encodeURIComponent(mensagem);
-            window.open("https://wa.me/5511968112100?text=" + texto, "_blank");
+            var nome = document.getElementById("nome").value.trim();
+            var whatsapp = document.getElementById("whatsapp").value.trim();
+            var area = document.getElementById("area").value;
+            var duvida = document.getElementById("duvida").value.trim();
+            var texto = "Olá, meu nome é " + nome + ".\nMeu WhatsApp: " + whatsapp + "\nÁrea: " + area + "\n\nDúvida: " + duvida;
+            window.open("https://wa.me/5511968112100?text=" + encodeURIComponent(texto), "_blank");
         }
     </script>
 </body>
